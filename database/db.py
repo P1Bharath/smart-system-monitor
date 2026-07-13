@@ -16,24 +16,38 @@ class Database:
 
             timestamp TEXT,
 
-            cpu REAL
+            cpu REAL,
 
+            memory REAL,
+
+            disk REAL,
+
+            battery REAL
         )
         """
 
         self.cursor.execute(query)
-
         self.connection.commit()
 
-    def insert_cpu(self, timestamp, cpu):
+    def insert_data(self, timestamp, cpu, memory, disk, battery):
 
         query = """
-        INSERT INTO system_monitor(timestamp,cpu)
+        INSERT INTO system_monitor
+        (timestamp,cpu,memory,disk,battery)
 
-        VALUES (?,?)
+        VALUES(?,?,?,?,?)
         """
 
-        self.cursor.execute(query, (timestamp, cpu))
+        self.cursor.execute(
+            query,
+            (
+                timestamp,
+                cpu,
+                memory,
+                disk,
+                battery
+            )
+        )
 
         self.connection.commit()
 
