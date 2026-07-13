@@ -4,7 +4,10 @@ import sqlite3
 class Database:
 
     def __init__(self, db_name):
-        self.connection = sqlite3.connect(db_name)
+        self.connection = sqlite3.connect(
+    db_name,
+    check_same_thread=False
+)
         self.cursor = self.connection.cursor()
 
     def create_table(self):
@@ -22,6 +25,10 @@ class Database:
 
             disk REAL,
 
+            network_sent REAL,
+
+            network_received REAL
+
             battery REAL
         )
         """
@@ -29,13 +36,22 @@ class Database:
         self.cursor.execute(query)
         self.connection.commit()
 
-    def insert_data(self, timestamp, cpu, memory, disk, battery):
+    def insert_data(
+            self, 
+            timestamp, 
+            cpu, 
+            memory, 
+            disk, 
+            battery,
+            network_sent,
+            network_received
+            ):
 
         query = """
         INSERT INTO system_monitor
-        (timestamp,cpu,memory,disk,battery)
+        (timestamp,cpu,memory,disk,battery,network_sent,network_received)
 
-        VALUES(?,?,?,?,?)
+        VALUES(?,?,?,?,?,?,?)
         """
 
         self.cursor.execute(
@@ -45,7 +61,9 @@ class Database:
                 cpu,
                 memory,
                 disk,
-                battery
+                battery,
+                network_sent,
+                network_received
             )
         )
 
